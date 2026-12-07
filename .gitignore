@@ -1,0 +1,21 @@
+# Virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Data and generated outputs
+data/
+outputs/
+*.bmp
+*.png
+*.jpg
+*.jpeg
+0000.json
+TestCase2/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
