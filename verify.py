@@ -15,6 +15,7 @@ from src.alignment import align_case, save_alignment_overlay
 from src.device import set_deterministic
 from src.evidence import evaluate_parts, evidence_to_dicts
 from src.io_utils import discover_case_files, load_image_bgr, load_mask_unchanged, load_part_map
+from src.visualize import render_verification_composite
 
 
 def run_verification(
@@ -84,6 +85,17 @@ def run_verification(
     report_path = out_dir / f"report_{case_label}_{real_stem}.json"
     with open(report_path, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
+
+    vis_path = out_dir / f"verify_{case_label}_{real_stem}.png"
+    render_verification_composite(
+        cad_bgr=cad_bgr,
+        cad_mask=mask_res.mask_2d,
+        real_bgr=real_bgr,
+        warped_mask=align_res.warped_mask,
+        evidence_list=parts_evidence,
+        title_prefix=f"{case_label} / {real_stem}",
+        out_path=vis_path,
+    )
 
     print(f"\n=== VERIFICATION REPORT: {case_label} / {real_stem} ===")
     print(f"Alignment: {align_res.metrics.method} (chamfer={align_res.metrics.chamfer_px}px, overlap={align_res.metrics.boundary_overlap*100:.1f}%)")
